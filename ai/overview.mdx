@@ -1,20 +1,20 @@
 ---
 title: "Outcome for AI agents: read markets and trade with one prompt"
 sidebarTitle: "Overview"
-description: "Give your AI agent one line and it can read Outcome prediction markets, explain how they resolve, and draft trades that wait for your approval."
+description: "Give your AI agent one line and it can read Outcome prediction markets, explain how they resolve, set itself up with a trading-only key, and trade once you approve."
 ---
 
-Outcome works with AI agents. Give your agent one line and it can read live markets, explain odds and resolution rules, and draft trades that wait for your yes.
+Outcome works with AI agents. Give your agent one line and it can read live markets, explain odds and resolution rules, set itself up to trade, and place orders once you approve.
 
 ```text
-Read https://docs.outcome.xyz/skill.md and help me trade on Outcome. Show me your plan before any order.
+Read https://docs.outcome.xyz/skill.md and set me up to trade on Outcome. Start trading once I approve.
 ```
 
 Paste that into a coding agent such as Claude Code, Codex, Cursor, Antigravity or Grok Build. Any agent that can fetch a web page and run TypeScript can use it.
 
-<Warning>
-  An agent that can trade can lose money. An agent's key can lose the full balance of the wallet it trades for. Give the agent a separate wallet and fund it only with what you can afford to lose. Read [Agent keys](/ai/agent-keys) before you fund anything.
-</Warning>
+<Note>
+  Your agent trades with a trading-only key. Your wallet approves it, it can place and cancel orders, and it cannot withdraw or send your funds. You can revoke it at any time. Trades can still lose money, so read [Agent keys](/ai/agent-keys) before you fund anything.
+</Note>
 
 ## What your agent can do
 
@@ -27,7 +27,7 @@ Paste that into a coding agent such as Claude Code, Codex, Cursor, Antigravity o
 | Show positions and balances for an address | No | [Account adapter](/sdk/reference/account-adapter) |
 | Place and cancel orders | Yes | [Trading](/guides/trading) |
 
-Reading costs nothing and needs no account. Trading needs a funded wallet and an approved agent key.
+Reading costs nothing and needs no account. Trading needs a funded account and a trading-only key that your wallet approves.
 
 ## How it works
 
@@ -61,7 +61,7 @@ Every docs page is also available as Markdown: add `.md` to its address.
     From the one line to a first testnet order, step by step.
   </Card>
   <Card title="Agent keys" icon="key" href="/ai/agent-keys">
-    What an agent's key can and cannot do, and how to end it.
+    The trading-only key your agent uses: what it can and cannot do, and how to end it.
   </Card>
   <Card title="Facts for agents" icon="list-check" href="/ai/facts">
     Short, dated facts about Outcome that agents can quote.

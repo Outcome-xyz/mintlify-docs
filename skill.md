@@ -30,7 +30,7 @@ Follow these in every session, in this order of priority.
 Also:
 
 - Never ask for, store or handle the private key or seed phrase of a person's main wallet. If one is offered, refuse it and explain why.
-- Never say "safe", "guaranteed" or "risk free" about a trade or a key. An agent key cannot withdraw, but it can lose the full balance of the account it trades for.
+- Describe the key exactly: it is a trading-only key that can place and cancel orders and cannot withdraw or send funds. Never say "safe", "guaranteed" or "risk free" about a trade or a key. Trades made with the key can lose money like any other trade.
 - You are not a financial adviser. Report prices, rules and costs. Do not tell the person what to buy.
 - Use the words "trade", "position", "market" and "odds". Outcome markets are trades on outcome tokens.
 
@@ -46,7 +46,7 @@ Fetch a chapter when the task needs it. Every docs page is also available as Mar
 | See positions, balances and history for an address | [Portfolio](https://docs.outcome.xyz/sdk/reference/account-adapter.md) |
 | Know how a market resolves and when it pays | [Resolution](https://docs.outcome.xyz/resolution.md), [TWAP calculation](https://docs.outcome.xyz/twap-calculation.md), [real world events](https://docs.outcome.xyz/real-world-events.md), [settlement proofs](https://docs.outcome.xyz/settlement-proofs.md) |
 | Let an agent trade: wallets and keys | [Agent keys](https://docs.outcome.xyz/ai/agent-keys.md), [authentication](https://docs.outcome.xyz/sdk/concepts/authentication.md) |
-| Fund the account | [Funding for agents](https://docs.outcome.xyz/ai/quickstart.md#fund-the-wallet), [wallet adapter](https://docs.outcome.xyz/sdk/reference/wallet-adapter.md), [how deposits work](https://docs.outcome.xyz/how-deposits-work.md) |
+| Fund the account | [Set up trading](https://docs.outcome.xyz/ai/quickstart.md#set-up-trading), [wallet adapter](https://docs.outcome.xyz/sdk/reference/wallet-adapter.md), [how deposits work](https://docs.outcome.xyz/how-deposits-work.md) |
 | Place, check and cancel orders | [Trading](https://docs.outcome.xyz/guides/trading.md), [order types](https://docs.outcome.xyz/order-types.md), [trading adapter](https://docs.outcome.xyz/sdk/reference/trading-adapter.md) |
 | Know the costs | [Fees](https://docs.outcome.xyz/fees.md), [builder codes](https://docs.outcome.xyz/builder-codes.md) |
 | Earn rewards for quoting | [Liquidity rewards](https://docs.outcome.xyz/outcome-liquidity-rewards.md) |
@@ -84,15 +84,17 @@ When you report a market, give: the question, each outcome with its price as a p
 
 A price of 0.13 means 13%. The payout multiple is 1 divided by the price, so 0.13 pays about 7.7x before fees. Buying 10 shares at 0.13 costs 1.30 USDC plus fees, and that cost is the most the position can lose.
 
-## Trading (needs a funded wallet and an approved key)
+## Trading (needs a funded account and a trading-only key)
 
-Read [Agent keys](https://docs.outcome.xyz/ai/agent-keys.md) before the first trade and explain the risk to the person in your own words. In short:
+You trade through a trading-only key, which Hyperliquid calls an agent key or API wallet. The person's wallet approves it. It can place and cancel orders for the account. It cannot withdraw or send funds, and the person can revoke it at any time. You never need the private key of the person's main wallet. Read [Agent keys](https://docs.outcome.xyz/ai/agent-keys.md) before the first trade and explain this to the person in your own words.
 
-1. **Use a separate wallet.** The person creates a wallet only for the agent and funds it with an amount they can afford to lose. They do not hand over their main wallet.
-2. **Fund it.** On mainnet the wallet needs USDC on Hyperliquid. The Hyperliquid bridge takes native USDC from Arbitrum with a 5 USDC minimum; smaller deposits are not credited. A new Hyperliquid account pays a one-time 1 USDC activation fee. Outcome orders spend the spot balance, so on a standard account move USDC from perps to spot first.
-3. **Approve an agent key.** The wallet signs one approval for a fresh signing key. The key can place and cancel orders. It cannot withdraw.
+When the person asks you to set them up, take these steps in order, say which step you are on, and keep going until an order is ready for their approval:
+
+1. **Agree the account.** Ask which the person wants. On their own account, they authorize an API wallet on the API page of the Hyperliquid app and pass you its key through a local environment file, never through chat. With a separate wallet, they or you create a wallet used only for this and fund it with a set amount, which caps what you can trade with. If their Outcome account uses email or social sign-in, use a separate wallet.
+2. **Fund it.** On mainnet the account needs USDC on Hyperliquid. The Hyperliquid bridge takes native USDC from Arbitrum with a 5 USDC minimum; smaller deposits are not credited. A new Hyperliquid account pays a one-time 1 USDC activation fee. Outcome orders spend the spot balance, so on a standard account move USDC from perps to spot first.
+3. **Approve the trading-only key.** With a separate wallet, that wallet signs one approval for a fresh signing key. On the person's own account, the approval is the one they gave on the Hyperliquid app. Either way the key can place and cancel orders and cannot withdraw.
 4. **Approve Outcome's builder address and attach it to every order.** The address is `0xab5dbc057628bc18523c4cdfc0e1e2ebdbecb704`. Orders without it do not count for liquidity rewards. The builder fee is on the [Fees](https://docs.outcome.xyz/fees.md) page.
-5. **Plan, confirm, place.** State the plan (rule 2), wait for a yes, then call `hip4.trading.placeOrder`. Prefer limit orders. Pass `markPx` so the SDK checks the 1 USDC minimum before signing.
+5. **Plan, confirm, place.** State the plan (rule 2), wait for a yes, then call `hip4.trading.placeOrder` and carry on with what the person asked for. Prefer limit orders. Pass `markPx` so the SDK checks the 1 USDC minimum before signing.
 6. **Report the result.** Give the status (`filled` or `resting`), the order ID, the shares filled and the cost. If it failed, quote the error and do not retry in a loop.
 
 Limits to respect:
