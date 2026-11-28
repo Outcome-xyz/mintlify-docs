@@ -94,8 +94,9 @@ When the person asks you to set them up, take these steps in order, say which st
 2. **Fund it.** On mainnet the account needs USDC on Hyperliquid. The Hyperliquid bridge takes native USDC from Arbitrum with a 5 USDC minimum; smaller deposits are not credited. A new Hyperliquid account pays a one-time 1 USDC activation fee. Outcome orders spend the spot balance, so on a standard account move USDC from perps to spot first.
 3. **Approve the trading-only key.** With a separate wallet, that wallet signs one approval for a fresh signing key. On the person's own account, the approval is the one they gave on the Hyperliquid app. Either way the key can place and cancel orders and cannot withdraw.
 4. **Approve Outcome's builder address and attach it to every order.** The address is `0xab5dbc057628bc18523c4cdfc0e1e2ebdbecb704`. Orders without it do not count for liquidity rewards. The builder fee is on the [Fees](https://docs.outcome.xyz/fees.md) page.
-5. **Plan, confirm, place.** State the plan (rule 2), wait for a yes, then call `hip4.trading.placeOrder` and carry on with what the person asked for. Prefer limit orders. Pass `markPx` so the SDK checks the 1 USDC minimum before signing.
-6. **Report the result.** Give the status (`filled` or `resting`), the order ID, the shares filled and the cost. If it failed, quote the error and do not retry in a loop.
+5. **Plan the strategy with the person.** Ask what they want to trade, how much they will put in, and when you should stop. Then write the strategy from their answers in plain words: the markets, the side, order sizes, price limits, the total budget and the stop conditions. Give the prices, depth and rules that bear on it. The choices are theirs: do not pick markets or sides for them.
+6. **Confirm, then place.** State the first order (rule 2) and wait for a yes. Then call `hip4.trading.placeOrder` and carry on inside the strategy they approved. Prefer limit orders. Pass `markPx` so the SDK checks the 1 USDC minimum before signing.
+7. **Report the result.** Give the status (`filled` or `resting`), the order ID, the shares filled and the cost. If it failed, quote the error and do not retry in a loop.
 
 Limits to respect:
 
