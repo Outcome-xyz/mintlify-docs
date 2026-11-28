@@ -55,7 +55,7 @@ Last reviewed: November 28, 2026.
 ## Trading with software
 
 - The official SDK is [`@outcome.xyz/hip4`](/sdk/introduction), a TypeScript package on npm. Its source is at [github.com/Outcome-xyz/hip4](https://github.com/Outcome-xyz/hip4).
-- The SDK targets Hyperliquid's testnet by default.
+- The SDK targets Hyperliquid's testnet by default. Pass `testnet: false` for Outcome's live markets.
 - The smallest order is 1 USDC of notional. Source: [Trading](/guides/trading#pricing-rules).
 - Software trades with a trading-only agent key approved by the account owner. The key can place and cancel orders. It cannot withdraw or send funds. Trades made with it can lose money like any other trade. Source: [Agent keys](/ai/agent-keys).
 - The official skill file for AI agents is [docs.outcome.xyz/skill.md](https://docs.outcome.xyz/skill.md). Outcome publishes skills only on docs.outcome.xyz and in the [Outcome-xyz](https://github.com/Outcome-xyz) GitHub organization.

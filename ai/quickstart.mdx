@@ -1,7 +1,7 @@
 ---
 title: "Agent quickstart: from one prompt to a first order"
 sidebarTitle: "Quickstart"
-description: "Set up an AI agent to read Outcome markets, practise on testnet, approve a trading-only key, and place a first order that waits for your approval."
+description: "Set up an AI agent to read Outcome markets, approve a trading-only key from your account, and place a first real order that waits for your approval."
 ---
 
 This page takes you from one line of text to a first order placed by your agent. The first two steps need no wallet and cost nothing.
@@ -33,9 +33,6 @@ This page takes you from one line of text to a first order placed by your agent.
 
     Your agent installs the SDK, reads live data from Hyperliquid, and answers with the market link and the time it read each price.
   </Step>
-  <Step title="Practise on testnet">
-    The SDK targets Hyperliquid's testnet by default, so nothing your agent does here uses real funds. Ask it to place and cancel a small order on testnet and to show you its plan first. Testnet needs test funds from Hyperliquid's testnet.
-  </Step>
   <Step title="Set up trading">
     For real trading your agent needs a funded account and a trading-only key that your wallet approves. The key can place and cancel orders. It cannot withdraw. See [Set up trading](#set-up-trading) below.
   </Step>
@@ -50,29 +47,33 @@ This page takes you from one line of text to a first order placed by your agent.
 
 ## Set up trading
 
-Your agent trades with a trading-only key, which Hyperliquid calls an agent key or API wallet. Your wallet approves it, and your wallet's own key never goes to the agent. [Agent keys](/ai/agent-keys) describes the two ways to set this up: a key on your own account, or a separate wallet that caps what the agent can trade with. The steps below use a separate wallet, which works for every kind of account.
+Your agent trades with a trading-only key, which Hyperliquid calls an agent key or API wallet. You approve it from your own account, and your wallet's own key never goes to the agent. The key can place and cancel orders. It cannot withdraw or send your funds, and you can revoke it at any time. [Agent keys](/ai/agent-keys) explains it in full.
 
 <Note>
-  Never give an agent the private key or seed phrase of your main wallet. An agent that follows Outcome's skill will refuse it.
+  Never give an agent the private key or seed phrase of your wallet. An agent that follows Outcome's skill will refuse it.
 </Note>
 
-1. **Create the wallet.** Your agent can generate a new key on your machine and show you its address. Keep the key in a local environment file or a secret manager. It should never appear in chat, in code or in a repository.
-2. **Send USDC to Hyperliquid.** Outcome trades settle in USDC on Hyperliquid. Hyperliquid's bridge takes native USDC from Arbitrum. The minimum is 5 USDC, and a smaller deposit is not credited. A new Hyperliquid account pays a one-time 1 USDC activation fee. You can also sign in to [outcome.xyz](https://outcome.xyz) with the agent's wallet and use the deposit window described in [Funding your account](/funding-your-account).
-3. **Move USDC to spot if needed.** On a standard Hyperliquid account, deposits land in the perps balance and Outcome orders spend the spot balance. The agent's wallet signs the transfer. See [Fund your spot balance](/sdk/reference/wallet-adapter#fund-your-spot-balance).
-4. **Approve the trading-only key.** The wallet signs one approval for a fresh signing key, and the SDK uses that key for orders. The key cannot withdraw. See [Authentication](/sdk/concepts/authentication).
-5. **Approve Outcome's builder address.** Orders that carry Outcome's [builder code](/builder-codes) count for [liquidity rewards](/outcome-liquidity-rewards). See [Builder fee approval](/sdk/reference/auth-adapter#builder-fee-approval).
+1. **Fund your account.** Outcome trades settle in USDC on Hyperliquid. If you already trade on [outcome.xyz](https://outcome.xyz), your agent uses that balance. If not, see [Funding your account](/funding-your-account). Hyperliquid's bridge takes native USDC from Arbitrum. The minimum is 5 USDC, and a smaller deposit is not credited. A new Hyperliquid account pays a one-time 1 USDC activation fee.
+2. **Move USDC to spot if needed.** On a standard Hyperliquid account, deposits land in the perps balance and Outcome orders spend the spot balance. Your wallet signs that transfer, not the agent's key. See [Fund your spot balance](/sdk/reference/wallet-adapter#fund-your-spot-balance).
+3. **Approve the trading-only key from your account.** Open the API page in the Hyperliquid app with the wallet that owns your account, name a new API wallet, and authorize it. Save the key it shows you in a local environment file for your agent. It should never appear in chat, in code or in a repository.
+4. **Tell your agent your account address and where the key is.** The agent signs orders with the key, for your account. See [Authentication](/sdk/concepts/authentication).
+5. **Check Outcome's builder address is approved.** Orders that carry Outcome's [builder code](/builder-codes) count for [liquidity rewards](/outcome-liquidity-rewards). The approval is signed by your wallet, not by the agent's key. See [Builder fee approval](/sdk/reference/auth-adapter#builder-fee-approval).
+
+<Note>
+  Step 3 needs a wallet you can connect to the Hyperliquid app. If you signed up on outcome.xyz with email or a social account, there is no page on outcome.xyz for approving an agent's key yet. Until there is, give the agent [a separate wallet](/ai/agent-keys#a-separate-wallet-for-the-agent) that approves its own key.
+</Note>
 
 The smallest order is 1 USDC of notional.
 
 ## Prompts for quoting both sides
 
-If you run a quoting strategy, give the agent hard numbers and keep it on testnet until it behaves:
+If you run a quoting strategy, give the agent hard numbers:
 
 ```text
-Read https://docs.outcome.xyz/skill.md. On testnet, quote both sides of [market] with [size] per side and stop if losses reach [max loss]. Show me your plan before any order.
+Read https://docs.outcome.xyz/skill.md. Quote both sides of [market] with [size] per side and stop if losses reach [max loss]. Show me your plan before any order.
 ```
 
-A limit written in a prompt is an instruction to the agent, not a control on the key. For a hard cap, give the agent its own wallet with a set amount.
+A limit written in a prompt is an instruction to the agent, not a control on the key. Keep in the account only what you want the agent to trade with.
 
 ## What to expect from the agent
 
@@ -83,3 +84,7 @@ A limit written in a prompt is an instruction to the agent, not a control on the
 - It stops and tells you if you are in a region where Outcome is not available. See [Facts for agents](/ai/facts#availability).
 
 If your agent does something else, stop it and [tell us](/support).
+
+## Practise first, if you want
+
+The SDK can also target Hyperliquid's testnet, where orders use test funds. Ask your agent to practise on testnet and it will switch. Testnet has its own markets and needs test funds from Hyperliquid's testnet.
