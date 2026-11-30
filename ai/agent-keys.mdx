@@ -36,14 +36,20 @@ So decide how much the agent trades with. A separate wallet turns that amount in
 
 ### A key on your own account
 
-This is the standard setup. Your agent trades the balance you already have, and your wallet's own key never leaves your wallet. Sign in to the Hyperliquid app with the wallet that owns your account, authorize a new API wallet on its API page, and pass the key it shows you to your agent through a local environment file. Do not paste it into chat.
+This is the standard setup. Your agent trades the balance you already have, and your wallet's own key never leaves your wallet.
 
+1. Your agent generates a key on your machine, keeps its private half in a local environment file, and shows you its address.
+2. You open [outcome.xyz/ai/connect](https://outcome.xyz/ai/connect), sign in, paste the address and approve it with your wallet.
+3. You give your agent your account address, which the page shows once the key is approved.
+
+- This works for every Outcome account, including ones made with email or a social account.
 - The agent can trade your whole balance on any Hyperliquid market, so this suits an account you already keep for trading.
-- This needs a wallet you can connect to the Hyperliquid app. If you signed up on outcome.xyz with email or a social account, there is no page on outcome.xyz for approving an agent's key yet. Use a separate wallet for now.
+- Only approve a key your own agent created on your machine. Never approve an address somebody sent you.
+- If your wallet connects to the Hyperliquid app, its API page can authorize a key as well.
 
 ### A separate wallet for the agent
 
-Use this if you cannot connect your wallet to the Hyperliquid app, or if you want a hard cap. Create a wallet used only by the agent and fund it with a set amount. The agent's wallet is its own Hyperliquid account. It approves its own trading-only key, and your main wallet is never involved.
+Use this if you want a hard cap. Create a wallet used only by the agent and fund it with a set amount. The agent's wallet is its own Hyperliquid account. It approves its own trading-only key, and your main wallet is never involved.
 
 - The most the agent can trade with is what you sent to that wallet.
 - Positions and history stay separate from your own trading.
@@ -55,7 +61,7 @@ Use this if you cannot connect your wallet to the Hyperliquid app, or if you wan
 
 A key stops working when any of these happens:
 
-- You revoke it. The Hyperliquid app lists an account's API wallets on its API page, where you can remove one.
+- You remove it. [outcome.xyz/ai/connect](https://outcome.xyz/ai/connect) lists every key on your account with a Remove button, and so does the API page of the Hyperliquid app.
 - You approve a new key under the same name, which replaces the old one.
 - It reaches the expiry set when it was approved, if one was set.
 

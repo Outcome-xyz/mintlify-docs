@@ -55,12 +55,12 @@ Your agent trades with a trading-only key, which Hyperliquid calls an agent key 
 
 1. **Fund your account.** Outcome trades settle in USDC on Hyperliquid. If you already trade on [outcome.xyz](https://outcome.xyz), your agent uses that balance. If not, see [Funding your account](/funding-your-account). Hyperliquid's bridge takes native USDC from Arbitrum. The minimum is 5 USDC, and a smaller deposit is not credited. A new Hyperliquid account pays a one-time 1 USDC activation fee.
 2. **Move USDC to spot if needed.** On a standard Hyperliquid account, deposits land in the perps balance and Outcome orders spend the spot balance. Your wallet signs that transfer, not the agent's key. See [Fund your spot balance](/sdk/reference/wallet-adapter#fund-your-spot-balance).
-3. **Approve the trading-only key from your account.** Open the API page in the Hyperliquid app with the wallet that owns your account, name a new API wallet, and authorize it. Save the key it shows you in a local environment file for your agent. It should never appear in chat, in code or in a repository.
-4. **Tell your agent your account address and where the key is.** The agent signs orders with the key, for your account. See [Authentication](/sdk/concepts/authentication).
-5. **Check Outcome's builder address is approved.** Orders that carry Outcome's [builder code](/builder-codes) count for [liquidity rewards](/outcome-liquidity-rewards). If you have enabled trading on outcome.xyz, your account approved it then and there is nothing to do. If not, enable trading on outcome.xyz once, or see [Builder fee approval](/sdk/reference/auth-adapter#builder-fee-approval). The approval is signed by your wallet, not by the agent's key.
+3. **Approve the trading-only key from your account.** Your agent creates the key on your machine and shows you its address. Open [outcome.xyz/ai/connect](https://outcome.xyz/ai/connect), sign in, paste the address and approve it with your wallet. The key's private half stays in a local environment file on your machine. It should never appear in chat, in code or in a repository.
+4. **Tell your agent your account address.** The page shows it once the key is approved. The agent signs orders with the key, for your account. See [Authentication](/sdk/concepts/authentication).
+5. **Check Outcome's builder address is approved.** Orders that carry Outcome's [builder code](/builder-codes) count for [liquidity rewards](/outcome-liquidity-rewards). If you have enabled trading on outcome.xyz, your account approved it then and there is nothing to do. If not, the approve page asks you to enable trading first. The approval is signed by your wallet, not by the agent's key.
 
 <Note>
-  Step 3 needs a wallet you can connect to the Hyperliquid app. If you signed up on outcome.xyz with email or a social account, there is no page on outcome.xyz for approving an agent's key yet. Until there is, give the agent [a separate wallet](/ai/agent-keys#a-separate-wallet-for-the-agent) that approves its own key.
+  Only approve a key your own agent created on your machine. Never approve an address somebody sent you: whoever holds the key can trade your balance until you remove it.
 </Note>
 
 The smallest order is 1 USDC of notional.
