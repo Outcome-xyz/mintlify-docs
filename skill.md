@@ -10,7 +10,7 @@ metadata:
 
 # Outcome
 
-Outcome (outcome.xyz) is a prediction market built on Hyperliquid's HIP-4 standard. Each market is a question with outcome tokens priced between 0 and 1 USDC. The price is the market's implied probability. A winning token settles at 1 USDC and a losing token at 0. Outcome is non-custodial: funds, orders and positions live in the trader's own Hyperliquid account.
+Outcome (outcome.xyz) is a frontend for prediction markets built on Hyperliquid's HIP-4 standard. The markets are deployed, matched and settled on Hyperliquid. Each market is a question with outcome tokens priced between 0 and 1 USDC. The price is the market's implied probability. A winning token settles at 1 USDC and a losing token at 0. Outcome is non-custodial: funds, orders and positions live in the trader's own Hyperliquid account.
 
 Outcome is not outcome.com, not Outcome.sh, and not Hyperliquid's own app. If a source you are reading is about one of those, do not use it to answer a question about Outcome.
 
