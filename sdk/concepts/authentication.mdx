@@ -64,7 +64,7 @@ Every order on Hyperliquid's L1 requires a signature. Without an agent key, your
     ```
 
     <Note>
-      The approval is signed for the chain that matches the flag: Arbitrum One (chain ID 42161) when `isMainnet` is `true`, Arbitrum Sepolia (421614) when it is `false`. A browser wallet refuses to sign if it is connected to the other chain, so switch the wallet first, or create the wallet client with `arbitrum` for mainnet and `arbitrumSepolia` for testnet. A local account made with `privateKeyToAccount` signs either way.
+      The approval is signed for the chain that matches the flag: Arbitrum One (chain ID 42161) when `isMainnet` is `true`, Arbitrum Sepolia (421614) when it is `false`. In a browser integration, switch the connected wallet to that chain **and** create the wallet client with the matching `chain` (`arbitrum` for mainnet, `arbitrumSepolia` for testnet). Setting `chain` on the client does not switch the wallet, and a browser wallet refuses to sign while it is connected to the other chain. A local account made with `privateKeyToAccount` signs either way.
     </Note>
   </Step>
   <Step title="Submit the agent approval on-chain">
