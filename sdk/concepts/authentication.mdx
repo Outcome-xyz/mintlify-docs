@@ -47,11 +47,11 @@ Every order on Hyperliquid's L1 requires a signature. Without an agent key, your
 
     ```typescript
     import { createWalletClient, http } from "viem";
-    import { arbitrum } from "viem/chains";
+    import { arbitrumSepolia } from "viem/chains"; // use arbitrum for mainnet
     
     const walletClient = createWalletClient({
       account: userAccount,
-      chain: arbitrum,
+      chain: arbitrumSepolia, // must match the isMainnet flag: false = testnet
       transport: http(),
     });
     
@@ -62,6 +62,10 @@ Every order on Hyperliquid's L1 requires a signature. Without an agent key, your
       message: typedData.message,
     });
     ```
+
+    <Note>
+      The approval is signed for the chain that matches the flag: Arbitrum One (chain ID 42161) when `isMainnet` is `true`, Arbitrum Sepolia (421614) when it is `false`. A browser wallet refuses to sign if it is connected to the other chain, so switch the wallet first, or create the wallet client with `arbitrum` for mainnet and `arbitrumSepolia` for testnet. A local account made with `privateKeyToAccount` signs either way.
+    </Note>
   </Step>
   <Step title="Submit the agent approval on-chain">
     `submitAgentApproval` sends the signed approval to the Hyperliquid exchange. The same nonce you used to build the typed data must be passed here.

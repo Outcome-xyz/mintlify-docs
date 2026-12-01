@@ -45,6 +45,23 @@ underlying constant.
   `skipMinNotionalCheck` on an individual `placeOrder` call if a specific order needs to bypass it.
 </Note>
 
+### `builderAddress`, `builderFee` and `subBuilders`
+
+Set these on `createHIP4Adapter` to attach a builder to every order. Each order can override them, as `placeOrder` below describes.
+
+```typescript
+const adapter = createHIP4Adapter({
+  testnet: false,
+  builderAddress: "0xYourBuilderAddress",
+  builderFee: 100, // 0.1%
+  subBuilders: [
+    { address: "0xPartnerAddress", sharePercent: 25 }, // 25% of the builder fee
+  ],
+});
+```
+
+`subBuilders` splits the builder fee with up to 5 other Hyperliquid addresses. Each entry has exactly one of `share` (in units of 0.001% of the builder fee, so `50000` is 50%) or `sharePercent` (`25` is 25%, at most 0.001 precision). Shares may not add up to more than 100%. `subBuilders` needs a builder address. The adapter constructor throws if any of these rules is broken.
+
 ---
 
 ## `placeOrder(params)`
@@ -124,6 +141,16 @@ if (!result.success) {
   Builder fee in tenths of a basis point. `0` = no fee. `100` = 0.1%. Maximum is
   `1000` (1.0%). Ignored when no builder address is set on the order or the
   adapter.
+</ParamField>
+
+<ParamField path="subBuilders" type="SubBuilder[]">
+  Splits this order's builder fee with up to 5 other Hyperliquid addresses, using
+  the same rules as the adapter's `subBuilders`. An array, even an empty one,
+  replaces the adapter's value. When you leave it out, an order with the
+  adapter's builder address (case doesn't matter) keeps the adapter's
+  sub-builders, and an order with a different builder address sends none.
+  Needs a builder address on the order or the adapter. Invalid entries make the
+  order fail before signing.
 </ParamField>
 
 <ParamField path="skipMinNotionalCheck" type="boolean">
@@ -287,8 +314,13 @@ batch.results; // one PredictionOrderResult per input, in input order
 Returns `Promise<PredictionBatchOrderResult>`. An empty array returns `{ success: true, results: [] }`. When Hyperliquid rejects the whole request, every sent order's result has `success: false`, the `error` `Exchange returned non-ok status`, and Hyperliquid's message in `raw`.
 
 <Note>
-  `placeOrders` always uses the adapter-level `builderAddress` and `builderFee`.
-  Per-order builder fields are ignored in a batch.
+  Each order in `placeOrders` resolves its builder the same way as `placeOrder`,
+  but Hyperliquid signs one builder per request. Every order in a batch must end
+  up with the same builder address, fee and sub-builders. If they differ, nothing
+  is sent and every order's result has the error `A single order action cannot
+  carry more than one builder`. If one order has invalid builder fields, it gets
+  that error and the others get `Batch not submitted because another order has
+  invalid builder params`.
 </Note>
 
 ---
