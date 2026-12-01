@@ -62,7 +62,7 @@ This guide walks you through the full integration path, meaning that by the end,
     } from "@outcome.xyz/hip4";
     import { createWalletClient, http } from "viem";
     import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
-    import { arbitrum } from "viem/chains";
+    import { arbitrumSepolia } from "viem/chains"; // use arbitrum for mainnet
     
     // Your user's main wallet (from environment - never hardcode private keys)
     const userAccount = privateKeyToAccount(
@@ -70,7 +70,7 @@ This guide walks you through the full integration path, meaning that by the end,
     );
     const walletClient = createWalletClient({
       account: userAccount,
-      chain: arbitrum,
+      chain: arbitrumSepolia, // must match the isMainnet flag below: false = testnet
       transport: http(),
     });
     
@@ -112,6 +112,10 @@ This guide walks you through the full integration path, meaning that by the end,
     
     console.log(hip4.auth.getAuthStatus().status); // "ready"
     ```
+
+    <Note>
+      The approval is signed for the chain that matches the flag: Arbitrum One (chain ID 42161) when `isMainnet` is `true`, Arbitrum Sepolia (421614) when it is `false`. In a browser integration, switch the connected wallet to that chain **and** create the wallet client with the matching `chain` (`arbitrum` for mainnet, `arbitrumSepolia` for testnet). Setting `chain` on the client does not switch the wallet, and a browser wallet refuses to sign while it is connected to the other chain. A local account made with `privateKeyToAccount` signs either way.
+    </Note>
 
     After `initAuth()` completes, the adapter signs all subsequent orders automatically using the agent key.
   </Step>

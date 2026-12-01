@@ -189,4 +189,4 @@ const result = await hip4.trading.placeOrder({
 });
 ```
 
-You can also set `builderAddress` and `builderFee` once on `createHIP4Adapter`. Per-order values override them in `placeOrder`, while `placeOrders` always uses the adapter-level values. The user must first approve your builder's maximum fee. See [builder fee approval](/sdk/reference/auth-adapter#builder-fee-approval).
+You can also set `builderAddress` and `builderFee` once on `createHIP4Adapter`. Per-order values override them. In `placeOrders`, every order must end up with the same builder, because Hyperliquid signs one builder per request. To split the builder fee with partners, pass `subBuilders` (up to 5 addresses); see the [trading adapter](/sdk/reference/trading-adapter). The user must first approve your builder's maximum fee. See [builder fee approval](/sdk/reference/auth-adapter#builder-fee-approval).
