@@ -11,7 +11,7 @@ HIP-4 uses a two-layer authentication model. The outer layer is your user's wall
 Every order on Hyperliquid's L1 requires a signature. Without an agent key, your app would need to prompt the user's wallet for each order - which is impractical for active trading. The agent key solves this: the user signs a single on-chain approval that says "this key may act on my behalf," and from then on your app can sign orders silently using the agent's private key, which you hold in memory.
 
 <Warning>
-  Never persist agent private keys to disk, localStorage, or any server-side store. Generate a fresh key each session and hold it only in memory. If the key is compromised, an attacker can place orders on behalf of the user until the agent approval is revoked.
+  In a browser app, never persist agent private keys to localStorage or any server-side store. Generate a fresh key each session and hold it only in memory. A bot or AI agent running on the person's own machine keeps its key in a local environment file or a secret manager instead, as [Agent keys](/ai/agent-keys) explains. If a key is compromised, an attacker can place orders on behalf of the user until the agent approval is revoked.
 </Warning>
 
 ## Auth setup

@@ -51,19 +51,19 @@ Hyperliquid's order wire format uses numeric asset IDs, not coin strings. The SD
 
 **HIP-4 outcome sides:**
 
-```
+```text
 assetId = 100_000_000 + outcomeId * 10 + sideIndex
 ```
 
 For example, outcome 516, side 0:
 
-```
+```text
 100_000_000 + 516 * 10 + 0 = 100_005_160
 ```
 
 **Spot pairs** (for example USDH/USDC or HYPE/USDC):
 
-```
+```text
 assetId = 10_000 + spotPairIndex
 ```
 
