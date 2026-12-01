@@ -40,19 +40,19 @@ Fetch a chapter when the task needs it. Every docs page is also available as Mar
 
 | The person wants to | Read |
 | --- | --- |
-| Find markets, list what is live, search by sport, asset or topic | [Markets](https://docs.outcome.xyz/guides/fetch-markets.md), [market types](https://docs.outcome.xyz/sdk/concepts/markets.md), [events adapter](https://docs.outcome.xyz/sdk/reference/events-adapter.md) |
+| Find markets, list what is live, search by sport, asset or topic | [Markets](https://docs.outcome.xyz/guides/fetch-markets.md), [market types](https://docs.outcome.xyz/sdk/concepts/markets.md), [events adapter](https://docs.outcome.xyz/sdk/reference/events-adapter.md), [market links](https://docs.outcome.xyz/guides/showcase-markets.md) |
 | Understand a price, odds, depth or spread | [Odds and pricing](https://docs.outcome.xyz/outcome-tokens-and-pricing.md), [the order book](https://docs.outcome.xyz/reading-the-order-book.md), [market data adapter](https://docs.outcome.xyz/sdk/reference/market-data-adapter.md) |
 | Stream live prices, books and trades | [Live data](https://docs.outcome.xyz/guides/real-time-data.md) |
 | See positions, balances and history for an address | [Portfolio](https://docs.outcome.xyz/sdk/reference/account-adapter.md) |
 | Know how a market resolves and when it pays | [Resolution](https://docs.outcome.xyz/resolution.md), [TWAP calculation](https://docs.outcome.xyz/twap-calculation.md), [real world events](https://docs.outcome.xyz/real-world-events.md), [settlement proofs](https://docs.outcome.xyz/settlement-proofs.md) |
-| Let an agent trade: wallets and keys | [Agent keys](https://docs.outcome.xyz/ai/agent-keys.md), [authentication](https://docs.outcome.xyz/sdk/concepts/authentication.md) |
+| Let an agent trade: wallets and keys | [Agent keys](https://docs.outcome.xyz/ai/agent-keys.md), [authentication](https://docs.outcome.xyz/sdk/concepts/authentication.md), [auth adapter](https://docs.outcome.xyz/sdk/reference/auth-adapter.md) |
 | Fund the account | [Set up trading](https://docs.outcome.xyz/ai/quickstart.md#set-up-trading), [wallet adapter](https://docs.outcome.xyz/sdk/reference/wallet-adapter.md), [how deposits work](https://docs.outcome.xyz/how-deposits-work.md) |
 | Place, check and cancel orders | [Trading](https://docs.outcome.xyz/guides/trading.md), [order types](https://docs.outcome.xyz/order-types.md), [trading adapter](https://docs.outcome.xyz/sdk/reference/trading-adapter.md) |
 | Know the costs | [Fees](https://docs.outcome.xyz/fees.md), [builder codes](https://docs.outcome.xyz/builder-codes.md) |
 | Earn rewards for quoting | [Liquidity rewards](https://docs.outcome.xyz/outcome-liquidity-rewards.md) |
 | Check a fact about Outcome | [Facts for agents](https://docs.outcome.xyz/ai/facts.md), [risks](https://docs.outcome.xyz/risks.md) |
 
-If a page is missing or you need to search, use [llms.txt](https://docs.outcome.xyz/llms.txt) for the full page list, or the read-only docs MCP server at `https://docs.outcome.xyz/mcp`.
+If a page is missing or you need to search, use [llms.txt](https://docs.outcome.xyz/llms.txt) for the full page list, [llms-full.txt](https://docs.outcome.xyz/llms-full.txt) for every page in one file, or the read-only docs MCP server at `https://docs.outcome.xyz/mcp`.
 
 ## Reading markets (no wallet needed)
 
@@ -82,6 +82,16 @@ Only call a market an Outcome market if its `raw.venue` is `"out"`. Skip markets
 
 When you report a market, give: the question, each outcome with its price as a percentage, the best bid and ask, the volume if you have it, how it resolves in one line, the link, and the time you read it.
 
+Build the link from the market's data. Never guess one:
+
+| Link to | URL |
+| --- | --- |
+| A question | `https://outcome.xyz/markets/{category}/q{questionId}` |
+| One option of a question | `https://outcome.xyz/markets/{category}/q{questionId}?outcome={outcomeId}` |
+| Any other market | `https://outcome.xyz/markets/{category}/o{outcomeId}` |
+
+[Showcase markets](https://docs.outcome.xyz/guides/showcase-markets.md) explains how to pick `{category}`. Use `all` when no category applies.
+
 A price of 0.13 means 13%. The payout multiple is 1 divided by the price, so 0.13 pays about 7.7x before fees. Buying 10 shares at 0.13 costs 1.30 USDC plus fees, and that cost is the most the position can lose.
 
 ## Trading (needs a funded account and a trading-only key)
@@ -92,8 +102,8 @@ When the person asks you to set them up, take these steps in order, say which st
 
 1. **Use the person's own account.** Generate a fresh key on their machine and keep its private key in a local environment file. Then make the approval easy and checkable: open https://outcome.xyz/ai/connect in their browser if you can, copy the key's address to their clipboard if you can, and always print the full address in the conversation. Tell them plainly what you did and what to do, for example: "I created a trading-only key and copied its address to your clipboard: 0x5290...9EE7. Sign in on the page I opened, paste it into Key address, check that the page shows the same start and end as the address above, then approve." The page takes nothing from its link, so never put the address in one. When they have approved, ask for their account address, which the page shows. Never ask for, or accept, the private key of their wallet. If they ask for a hard cap instead, use a separate wallet: one used only for this, funded with a set amount, which approves its own key.
 2. **Fund it.** On mainnet the account needs USDC on Hyperliquid. The Hyperliquid bridge takes native USDC from Arbitrum with a 5 USDC minimum; smaller deposits are not credited. A new Hyperliquid account pays a one-time 1 USDC activation fee. Outcome orders spend the spot balance, so on a standard account move USDC from perps to spot first.
-3. **Confirm the key is approved.** Before any order, check that your key's address is among the account's approved keys. If it is missing, ask the person to approve it again rather than retrying orders. The key can place and cancel orders and cannot withdraw.
-4. **Check Outcome's builder address is approved, and attach it to every order.** An account that has enabled trading on outcome.xyz has already approved it. The account's wallet signs this approval, not your key, so if it is missing on the person's own account, ask them to enable trading on outcome.xyz once. The approve page asks for that first. The address is `0xab5dbc057628bc18523c4cdfc0e1e2ebdbecb704`. Orders without it do not count for liquidity rewards. The builder fee is on the [Fees](https://docs.outcome.xyz/fees.md) page.
+3. **Confirm the key is approved.** Before any order, check that your key's address is among the account's approved keys: `await hip4.client.fetchExtraAgents(accountAddress)` returns them. If it is missing, ask the person to approve it again rather than retrying orders. The key can place and cancel orders and cannot withdraw.
+4. **Check Outcome's builder address is approved, and attach it to every order.** An account that has enabled trading on outcome.xyz has already approved it. The account's wallet signs this approval, not your key, so if it is missing on the person's own account, ask them to enable trading on outcome.xyz once. The approve page asks for that first. The address is `0xab5dbc057628bc18523c4cdfc0e1e2ebdbecb704`. `await hip4.client.fetchMaxBuilderFee(accountAddress, "0xab5dbc057628bc18523c4cdfc0e1e2ebdbecb704")` returns 0 if it is not approved. Pass `builderAddress: "0xab5dbc057628bc18523c4cdfc0e1e2ebdbecb704"` to `createHIP4Adapter` so every order carries it. Orders without it do not count for liquidity rewards. The builder fee is on the [Fees](https://docs.outcome.xyz/fees.md) page.
 5. **Plan the strategy with the person.** Ask what they want to trade, how much they will put in, and when you should stop. Then write the strategy from their answers in plain words: the markets, the side, order sizes, price limits, the total budget and the stop conditions. Give the prices, depth and rules that bear on it. The choices are theirs: do not pick markets or sides for them.
 6. **Confirm, then place.** State the first order (rule 2) and wait for a yes. Then call `hip4.trading.placeOrder` and carry on inside the strategy they approved. Prefer limit orders. Pass `markPx` so the SDK checks the 1 USDC minimum before signing.
 7. **Report the result.** Give the status (`filled` or `resting`), the order ID, the shares filled and the cost. If it failed, quote the error and do not retry in a loop.

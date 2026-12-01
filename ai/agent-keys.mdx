@@ -61,9 +61,9 @@ Use this if you want a hard cap. Create a wallet used only by the agent and fund
 
 A key stops working when any of these happens:
 
-- You remove it. [outcome.xyz/ai/connect](https://outcome.xyz/ai/connect) lists every key on your account with a Remove button. On Outcome you can reach it from your account menu: open Settings, then Agent keys. The API page of the Hyperliquid app lists your keys too.
+- You remove it. [outcome.xyz/ai/connect](https://outcome.xyz/ai/connect) lists every key on your account. Keys from outside apps and from your other browsers have a Remove button; the key the browser you are using trades with does not. On Outcome you can reach it from your account menu: open Settings, then Agent keys. The API page of the Hyperliquid app lists your keys too.
 - You approve a new key under the same name, which replaces the old one.
-- It reaches the expiry set when it was approved, if one was set.
+- It reaches its expiry. Hyperliquid gives every key an expiry date, and outcome.xyz/ai/connect shows it next to each key.
 
 Stopping your agent or deleting its files does not end the key. If the key file still exists somewhere, the key still works until you revoke it.
 
