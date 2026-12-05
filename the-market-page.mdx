@@ -8,31 +8,33 @@ Every market on Outcome has its own page. It's where you read the odds, check th
 
 ### Header
 
-The header shows the market's title and date, a **Rules** button, and headline figures such as the current chance and the market's volume. For how volume is counted, see [How Outcome calculates volume](/outcome-volume-calculation).
+The header shows the market's category breadcrumb, title, and image. On desktop, it also holds icons for rewards, toggling the order book, and opening the embed dialog. On markets that haven't settled, the **Embed** code icon lets you copy code to put a live market on your own site. See [Embed markets](/guides/embedded-markets).
 
-**Rules** opens the market's resolution terms, which spell out exactly how the market resolves. See [Resolution](/resolution).
-
-When you scroll down, the header shrinks into a bar that stays at the top of the page, so the title and key figures stay in view.
+When you scroll down, the header shrinks into a top bar so the market's title and actions stay in view.
 
 ### Chart
 
-The chart shows how the odds have moved. You can switch between a line chart and candlesticks. On markets that settle against a price, the chart can also show the target price next to the current price, with a countdown to expiry, and you can switch back to the outcome odds.
+The chart shows how the odds have moved, with the current chance above it and the market's volume in the caption. For how volume is counted, see [How Outcome calculates volume](/outcome-volume-calculation).
 
-The **Embed** button opens a dialog where you get code to put the market on your own site. See [Embed markets](/guides/embedded-markets).
+On crypto and TradFi markets, you can switch between a line chart and candlesticks. On markets that settle against a price, the chart shows the underlying price with a countdown to expiry. It usually displays the target price next to the current price. On supported markets, you can switch between the asset price and the outcome odds.
+
+### Rules
+
+Below the chart, **Rules** expands the market's resolution terms on desktop or opens them in a sheet on mobile. These terms spell out how the market resolves. See [Resolution](/resolution).
 
 ### Order book
 
-The order book lists the bids and asks for the outcome you're looking at. See [Reading the order book](/reading-the-order-book) for how to read it.
+The order book lists the bids and asks for the outcome you're looking at. Click a price level to start a limit order at that price. You can show or hide the order book on desktop, or open it full screen on a phone. See [Reading the order book](/reading-the-order-book) for how to read it.
 
 ### Outcomes
 
-A market with several outcomes lists each one with its volume and odds. Use **Show resolved** to list the outcomes that have already resolved; the button then reads **Hide resolved**.
+A market with several outcomes lists each one with its current odds. To see outcomes that have already resolved, use **Show resolved** (it then reads **Hide resolved**) or the **Resolved** tab.
 
 ### Trading panel
 
-The trading panel is where you place orders. Pick **Buy** or **Sell**, choose an order type, and enter an amount. Each side shows its odds as a percentage and as a multiplier. See [Placing your first trade](/placing-your-first-trade) and [Order types](/order-types).
+The trading panel is where you place orders. Pick **Buy** or **Sell**, choose an order type, and enter an amount. Each side shows its payout multiplier when buying, or its best bid price in cents when selling. See [Placing your first trade](/placing-your-first-trade) and [Order types](/order-types).
 
-On a phone, the page has a single column, with a bar fixed at the bottom that shows each side's multiplier, and the trading panel opens as a sheet.
+On a phone, the page uses a single column with a bottom bar showing each side's multiplier. The trading panel opens as a sheet.
 
 ### Your positions and orders
 
@@ -42,21 +44,21 @@ Tables on the page show your activity across your whole portfolio, with this mar
 | --- | --- |
 | **Positions** | Your open positions |
 | **Open Orders** | Orders resting on the book, which you can cancel |
-| **History** | Your filled orders, closes, and settlements |
+| **Trade History** (**History** on mobile) | Your filled orders and closes |
 | **Outcomes** | Your resolved outcomes |
 
-**Close All** and **Cancel All** are available here too.
+**Close All** (**Sell All** on mobile) and **Cancel All** are available here too.
 
 <Warning>
-  Close All and Cancel All act on your whole portfolio, not just this market. A single confirmation submits orders for every open position or cancels every open order. A position closes only when its order fills.
+  **Close All** and **Cancel All** act on your whole portfolio, not just this market. A single confirmation submits orders for every open position or cancels every open order. A position closes only when its order fills.
 </Warning>
 
 See [Closing a position](/closing-a-position) and [Managing your positions](/managing-your-positions).
 
 ### Live scores
 
-When a match is in play, the page shows a live scoreboard. Esports matches also show which game is being played, for example **Live · Game 3 of 3**.
+When a match is in play, the page shows a live scoreboard. Esports matches also show which game is being played, such as **Game 3 of 3**.
 
 ### After a market resolves
 
-Once a market has resolved, its page shows the result. On Price Binary and Price Touch markets, **Settlement Proof** under the rules opens the market's settlement proof. See [Settlement proofs](/settlement-proofs). For how settlement works, see [Resolution and settlement](/resolution-and-settlement).
+Once a market has resolved, its page shows the result. On Binary Price and Price Touch markets, **Settlement Proof** under the rules opens the market's settlement proof when available. See [Settlement proofs](/settlement-proofs). For how settlement works, see [Resolution and settlement](/resolution-and-settlement).
