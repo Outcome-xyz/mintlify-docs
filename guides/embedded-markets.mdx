@@ -1,10 +1,10 @@
 ---
 title: "Embed Outcome markets on your site"
 sidebarTitle: "Embed markets"
-description: "Add a live Outcome market to any page with one iframe: odds chart, live trades, and buy buttons that open outcome.xyz."
+description: "Add a live Outcome market to any page with one iframe: odds chart and buy buttons that open outcome.xyz."
 ---
 
-The card shows the market's odds chart, live trades and buy buttons, and the odds update on their own. A click on the card or a buy button opens the market on outcome.xyz in a new tab. You need no SDK, no wallet and no backend.
+An embedded Outcome card displays a live odds chart and buy buttons on your page. The odds update automatically without an SDK, wallet, or backend. Clicking the card title or a buy button opens the market on [outcome.xyz](https://outcome.xyz) in a new tab.
 
 <Frame caption="A live market in an article. Hover the chart for earlier odds, or click through to trade on outcome.xyz.">
   <video autoPlay muted loop playsInline controls className="w-full h-auto" width="1600" height="1200" poster="/images/recipes/embed-hero-poster.webp">
@@ -14,7 +14,9 @@ The card shows the market's odds chart, live trades and buy buttons, and the odd
 
 ## Embed a market
 
-On [outcome.xyz](https://outcome.xyz), open the market and click the embed button (`</>`) under the chart. Pick the options and copy the code.
+Open a live market on [outcome.xyz](https://outcome.xyz) on desktop. Click the embed button (`</>`) in the top-right header. This button appears on desktop only and disappears after a market settles.
+
+On multi-outcome questions and price ladders, pick an **Outcome** from the searchable dropdown. Click **Show Code** to generate the snippet. By default, the snippet includes structured data for search engines. Toggle **Minimize Code** if you want a bare `<iframe>` instead, then click **Copy**.
 
 <Frame>
   <video autoPlay muted loop playsInline controls className="w-full h-auto" width="1600" height="1000" poster="/images/recipes/embed-get-code-poster.webp">
@@ -22,49 +24,44 @@ On [outcome.xyz](https://outcome.xyz), open the market and click the embed butto
   </video>
 </Frame>
 
-Or write the iframe yourself:
+## Write the iframe yourself
+
+You can also write the `<iframe>` tag directly:
 
 ```html
 <iframe
   title="2026/2027 English Premier League winner on Outcome"
-  src="https://outcome.xyz/embed/1473"
-  width="400"
-  height="300"
-  style="width:100%;max-width:400px;height:300px;border:0"
+  src="https://outcome.xyz/embed/1473?v=3&leg=1473"
+  height="400"
+  style="width:100%;height:400px;border:0;border-radius:12px;overflow:hidden;"
+  frameborder="0"
+  allowtransparency="true"
 ></iframe>
 ```
 
-`1473` is the market's outcome id. Here it's Arsenal, one option of the English Premier League winner question. For a question, any option's id works, and the card shows the whole question. The id is in the market's URL on outcome.xyz: `/o{id}` for a single market, or `?outcome={id}` on a question page.
+Find the outcome id in the market URL on outcome.xyz. Single markets use `/o{id}` (often with a title slug), and question pages use `?outcome={id}`. Recurring series pages use a series URL with no numeric id, so copy their snippet from the embed button.
 
-## Options
+For a question, any option id works in the path. Unless the question is a sports match, the card shows one outcome at a time. It defaults to the highest-chance option, or you can pass `?leg={id}` to pick a specific option.
 
-<Frame>
-  <video autoPlay muted loop playsInline controls className="w-full h-auto" width="1600" height="916" poster="/images/recipes/embed-options-poster.webp">
-    <source src="/images/recipes/embed-options.webm" type='video/webm; codecs="av01.0.08M.08"' />
-  </video>
-</Frame>
+The embed modal offers no display toggles, but you can pass two optional parameters in the `src` URL:
 
-Every option is on by default. To turn one off, add it to the `src` URL with `0`, for example `?chart=0&buy=0`.
-
-| Parameter | Shows |
+| Parameter | Effect |
 | --- | --- |
-| `chart` | The odds chart |
-| `grid` | The chart's grid |
-| `yaxis` | The chart's price labels |
-| `activity` | Live trades over the chart |
-| `buy` | Buy buttons. A question shows its options instead. |
+| `chart=0` | Hides the odds chart and shows a compact odds list instead. |
+| `buy=0` | Hides the buy buttons. |
 
-The card fills the iframe, so the iframe's size sets its shape. The embed button offers three:
+## Size
 
-| Shape | Width | Height |
-| --- | --- | --- |
-| Square | 400 | 400 |
-| Landscape | 400 | 300 |
-| Portrait | 340 | 604 |
+The card always fills its container width at a height of `400px`. If you set a smaller height on the iframe, the card adapts its layout to fit.
 
-Without the chart, the card is shorter. The embed button on outcome.xyz gives you the exact size.
+## What the card shows
+
+Every live card displays an odds chart and buy buttons with live multipliers. Hovering the chart lets readers inspect earlier odds without leaving your page.
+
+- Sports matches show all match sides together, along with team crests and the kickoff time or **Live**.
+- Price markets show the target price and current price.
+- Settled or delisted markets show a "This market is no longer live" message with a link to live markets on Outcome.
 
 ## Before you go live
 
-- Links in the embed carry no `utm` parameters, so outcome.xyz can't attribute those visitors to you. For attributed links, see [Showcase markets](/guides/showcase-markets).
-- Outcome isn't available in some jurisdictions. See [Risks](/risks#geographic-restrictions).
+Outcome isn't available in some jurisdictions. See [Risks](/risks#geographic-restrictions).

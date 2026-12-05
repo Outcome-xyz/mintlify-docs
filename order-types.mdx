@@ -26,6 +26,10 @@ A market order takes whatever price is currently available, starting at the best
 
 You set how far it may walk with a **slippage allowance**. The default is 8%, and you can set anything from 0.01% to 100%. For a buy, the order can pay up to your allowance above the best ask. For a sell, it can sell down to your allowance below the best bid. It fills what it can within that limit. Any part that can't fill within the allowance is cancelled, because market orders don't rest on the book.
 
+When you submit a market order, the trading panel re-reads the live order book first. If nothing can fill it, the panel doesn't send the order and shows no sellers for a buy or no buyers for a sell. This check also applies to 1-Tap orders and closing a position at market.
+
+In the last 3 minutes of a 15-minute round, market and 1-Tap orders show an orange line: "Liquidity may be thin close to the end of the round."
+
 A market buy of 100 shares with a best ask of 40 cents (for 50 shares) and next ask of 41 cents (for 50 shares) would fill at an average price of 40.5 cents: 50 shares at 40 cents and 50 shares at 41 cents.
 
 **Use market orders when:**
@@ -64,7 +68,9 @@ For limit and scale orders, you can choose how the order behaves on the order bo
 | --- | --- |
 | GTC (Good Til Cancel), the default | The order rests on the book until it fills, you cancel it, or the market resolves |
 | IOC (Immediate Or Cancel) | The order fills what it can right away; the rest is cancelled |
-| ALO (Add Liquidity Only) | The order only rests on the book; an order that would fill right away is cancelled instead |
+| ALO (Add Liquidity Only) | The order only rests on the book, and the trading panel refuses it before sending if your price would match right away. The panel also refuses edits that move a resting ALO order to a matching price. |
+
+With ALO on a scale order, the panel skips levels that would match, places the remaining levels, and tells you how many it skipped.
 
 ### Maker vs taker
 
