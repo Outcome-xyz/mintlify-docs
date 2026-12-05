@@ -86,6 +86,9 @@ Open `http://localhost:5173` in a browser with a wallet extension. To charge a b
   <Accordion title="Orders fail although the user has USDC">
     The USDC may sit in perps. Move it to spot.
   </Accordion>
+  <Accordion title="Too many cumulative requests sent">
+    Hyperliquid gives each wallet 10,000 requests, plus 1 more for every \$1 it trades. Once they're used up, the wallet can send 1 action every 10 seconds. Each order in a batch counts as 1 request, and cancels have a separate, larger allowance. Wait 10 seconds before retrying, never retry in a tight loop, and send fewer, larger orders.
+  </Accordion>
 </AccordionGroup>
 
 ## Next steps
